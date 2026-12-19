@@ -1,0 +1,49 @@
+// __multiversion__
+#ifdef GL_ES
+precision highp float;
+precision highp int;
+#elif __VERSION__ < 130
+#define highp
+#define mediump
+#define lowp
+#endif
+#include "lg_shared.h"
+#undef LG_ORIGIN
+#define LG_ORIGIN vec2(0.0)
+// Real native scroll view geometry, in design points. No world color is used.
+const vec3 PAGE=vec3(242.,242.,247.)/255.;
+vec2 edges(float code) {return (vec2(mod(code,4096.),floor(code/4096.))-512.)*.25;}
+float groupEdge(vec2 p,float span) {
+    if(span<.5) return 12345.;
+    vec2 y=edges(span);
+    vec2 halfBox=vec2(EXTRA_VECTOR1.w-EXTRA_VECTOR1.y,y.y-y.x)*.5;
+    return lgBox(p-vec2(EXTRA_VECTOR1.y+halfBox.x,y.x+halfBox.y),
+                 halfBox,min(12.0,min(halfBox.x,halfBox.y)));
+}
+void main(){
+    vec2 p=vec2(uv.x,1.-uv.y)*lgExtent()/LG_DPR;
+    float x=EXTRA_VECTOR1.x;
+    vec3 paper=PAGE;
+    if(p.x<x+2.) {
+        // A slightly cooler split-view sidebar and a hairline at the seam.
+        paper=mix(paper,vec3(234.,234.,240.)/255.,aaMask(p.x-x));
+        paper=mix(paper,vec3(.713,.718,.754),.68*stroke(p.x-x,.48));
+    } else {
+        vec2 clipBox=edges(EXTRA_VECTOR2.x);
+        if(p.y>=clipBox.x && p.y<clipBox.y) {
+            float dist=groupEdge(p,EXTRA_VECTOR2.y);
+            dist=min(dist,groupEdge(p,EXTRA_VECTOR2.z));
+            dist=min(dist,groupEdge(p,EXTRA_VECTOR2.w));
+            dist=min(dist,groupEdge(p,EXTRA_VECTOR3.x));
+            dist=min(dist,groupEdge(p,EXTRA_VECTOR3.y));
+            dist=min(dist,groupEdge(p,EXTRA_VECTOR3.z));
+            dist=min(dist,groupEdge(p,EXTRA_VECTOR3.w));
+            paper=mix(paper,LG_WHITE,aaMask(dist));
+        }
+        float bar=EXTRA_VECTOR2.x;
+        if(bar>0. && p.y<edges(bar).x) {
+            paper=mix(paper,vec3(.981,.981,.990),.38);
+        }
+    }
+    gl_FragColor=vec4(paper,1.);
+}

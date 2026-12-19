@@ -1,0 +1,20 @@
+// __multiversion__
+#ifdef GL_ES
+precision highp float;
+precision highp int;
+#elif __VERSION__ < 130
+#define highp
+#define mediump
+#define lowp
+#endif
+#include "lg_shared.h"
+#undef LG_ORIGIN
+#define LG_ORIGIN vec2(0.0)
+LAYOUT_BINDING(0) uniform highp sampler2D TEXTURE_0;
+#include "opal_domain.h"
+void main(){
+    vec2 p=lgLocal(lgExtent());
+    vec3 base=texture2D(TEXTURE_0,uv).rgb;
+    if(EXTRA_VECTOR1.y> -3. && chooseLens(p)) base=opalRail(base,sampleAt);
+    gl_FragColor=vec4(base,1.);
+}

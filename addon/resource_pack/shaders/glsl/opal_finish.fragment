@@ -1,0 +1,30 @@
+// __multiversion__
+#ifdef GL_ES
+precision highp float;
+precision highp int;
+#elif __VERSION__ < 130
+#define highp
+#define mediump
+#define lowp
+#endif
+#include "lg_shared.h"
+#undef LG_ORIGIN
+#define LG_ORIGIN vec2(0.0)
+#include "lg_optics.h"
+#include "opal_domain.h"
+#include "lg_studio_control.h"
+#include "opal_lens.h"
+#include "opal_menu.h"
+void main() {
+#if __VERSION__ >= 300
+    uSize=vec2(textureSize(TEXTURE_3,0));
+#else
+    uSize=floor(1.0/max(abs(vec2(dFdx(uv.x),dFdy(uv.y))),vec2(.00001))+.5);
+#endif
+    vec2 p=lgLocal(uSize);
+    vec3 base=texture2D(TEXTURE_3,uv).rgb;
+    if(EXTRA_VECTOR1.y< -4.5) base=opalSearch(base,p);
+    else if(EXTRA_VECTOR1.y< -3.) base=opalMenu(base,p);
+    else if(chooseLens(p)) base=controlLens(base);
+    gl_FragColor=vec4(base,1.);
+}

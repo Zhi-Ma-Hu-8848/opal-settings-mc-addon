@@ -1,0 +1,39 @@
+{
+  "format_version": 1,
+  "header": {
+    "name": "澄明设置 · 交互动效",
+    "description": "进入世界后按 Esc 打开游戏设置。仅在设置中启用。",
+    "uuid": "f608aa38-6160-429c-9660-4cef52cbc496",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      18,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f09eab47-50df-4318-b1ab-e0d7b04a0464",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "8ac4c571-6f47-4ad2-b516-37d60922be94",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

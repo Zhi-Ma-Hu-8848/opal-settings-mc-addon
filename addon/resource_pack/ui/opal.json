@@ -1,0 +1,325 @@
+{
+  "namespace": "opal",
+  "layer": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 60,
+    "anchor_from": "top_left",
+    "anchor_to": "top_left"
+  },
+  "pane": {
+    "type": "panel",
+    "size": [
+      1,
+      1
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left"
+  },
+  "label": {
+    "type": "label",
+    "text": "",
+    "localize": false,
+    "shadow": false,
+    "color": [
+      0.12,
+      0.12,
+      0.13
+    ],
+    "size": [
+      "default",
+      "default"
+    ],
+    "layer": 6,
+    "anchor_from": "top_left",
+    "anchor_to": "top_left"
+  },
+  "clip": {
+    "type": "panel",
+    "clips_children": true,
+    "size": [
+      1,
+      1
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left"
+  },
+  "back@common.button": {
+    "size": [
+      1,
+      1
+    ],
+    "layer": 12,
+    "controls": [
+      {
+        "default": {
+          "type": "panel"
+        }
+      },
+      {
+        "hover": {
+          "type": "panel"
+        }
+      },
+      {
+        "pressed": {
+          "type": "panel"
+        }
+      }
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "$pressed_button_name": "button.menu_exit",
+    "$button_tts_name": "完成"
+  },
+  "blank": {
+    "type": "panel"
+  },
+  "art2": {
+    "type": "image",
+    "texture": "textures/opal/type",
+    "uv": [
+      0,
+      0
+    ],
+    "uv_size": [
+      1,
+      1
+    ],
+    "bilinear": true,
+    "keep_ratio": false,
+    "size": [
+      1,
+      1
+    ],
+    "layer": 2,
+    "anchor_from": "top_left",
+    "anchor_to": "top_left"
+  },
+  "art3": {
+    "type": "image",
+    "texture": "textures/opal/type",
+    "uv": [
+      0,
+      0
+    ],
+    "uv_size": [
+      1,
+      1
+    ],
+    "bilinear": true,
+    "keep_ratio": false,
+    "size": [
+      1,
+      1
+    ],
+    "layer": 3,
+    "anchor_from": "top_left",
+    "anchor_to": "top_left"
+  },
+  "art4": {
+    "type": "image",
+    "texture": "textures/opal/type",
+    "uv": [
+      0,
+      0
+    ],
+    "uv_size": [
+      1,
+      1
+    ],
+    "bilinear": true,
+    "keep_ratio": false,
+    "size": [
+      1,
+      1
+    ],
+    "layer": 4,
+    "anchor_from": "top_left",
+    "anchor_to": "top_left"
+  },
+  "art5": {
+    "type": "image",
+    "texture": "textures/opal/type",
+    "uv": [
+      0,
+      0
+    ],
+    "uv_size": [
+      1,
+      1
+    ],
+    "bilinear": true,
+    "keep_ratio": false,
+    "size": [
+      1,
+      1
+    ],
+    "layer": 5,
+    "anchor_from": "top_left",
+    "anchor_to": "top_left"
+  },
+  "art6": {
+    "type": "image",
+    "texture": "textures/opal/type",
+    "uv": [
+      0,
+      0
+    ],
+    "uv_size": [
+      1,
+      1
+    ],
+    "bilinear": true,
+    "keep_ratio": false,
+    "size": [
+      1,
+      1
+    ],
+    "layer": 6,
+    "anchor_from": "top_left",
+    "anchor_to": "top_left"
+  },
+  "menu": {
+    "type": "panel",
+    "clips_children": true,
+    "size": [
+      1,
+      1
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "layer": 18
+  },
+  "flag": {
+    "type": "label",
+    "text": "#text",
+    "localize": true,
+    "alpha": 0.0,
+    "size": [
+      "100%",
+      1
+    ],
+    "bindings": [
+      {
+        "binding_type": "collection_details",
+        "binding_collection_name": "experimental_toggles"
+      },
+      {
+        "binding_type": "collection",
+        "binding_collection_name": "experimental_toggles",
+        "binding_name": "#experimental_toggle_text",
+        "binding_name_override": "#text"
+      },
+      {
+        "binding_type": "collection",
+        "binding_collection_name": "experimental_toggles",
+        "binding_name": "#experimental_toggle_value"
+      },
+      {
+        "binding_type": "collection",
+        "binding_collection_name": "experimental_toggles",
+        "binding_name": "#experimental_toggle_enabled"
+      }
+    ]
+  },
+  "flags": {
+    "type": "grid",
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "opal.flag",
+    "size": [
+      4,
+      "default"
+    ],
+    "offset": [
+      -30,
+      0
+    ],
+    "collection_name": "experimental_toggles",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left"
+  },
+  "query@common.text_edit_box": {
+    "type": "edit_box",
+    "size": [
+      100,
+      20
+    ],
+    "layer": 14,
+    "max_length": 28,
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "$text_box_tts_name": "搜索设置",
+    "$text_box_name": "%opal.query",
+    "$text_edit_box_content_binding_name": "#opal.query_content",
+    "$place_holder_text": "",
+    "$text_box_text_color": [
+      0.11,
+      0.11,
+      0.13
+    ],
+    "$text_background_default": "opal.blank",
+    "$text_background_hover": "opal.blank",
+    "$text_edit_box_text_type": "ExtendedASCII",
+    "$text_edit_box_label_anchor_point": "left_middle",
+    "$text_edit_box_label_min_size": [
+      "100%",
+      0
+    ],
+    "$text_edit_box_label_size": [
+      "default",
+      "default"
+    ],
+    "$text_box_enabled_binding_name": "#text_box_enabled",
+    "$text_edit_box_enabled_binding_type": "none",
+    "$text_clear_button_enabled": false,
+    "$magnifying_glass_enabled": false
+  },
+  "observer": {
+    "type": "button",
+    "size": [
+      1,
+      1
+    ],
+    "layer": 99,
+    "consume_hover_events": false,
+    "focus_enabled": false,
+    "always_listen_to_input": true,
+    "always_handle_pointer": false,
+    "button_mappings": [
+      {
+        "from_button_id": "button.menu_select",
+        "to_button_id": "button.opal_observe",
+        "mapping_type": "global",
+        "consume_event": false,
+        "button_up_right_of_first_refusal": false
+      }
+    ],
+    "default_control": "up",
+    "hover_control": "hover",
+    "pressed_control": "press",
+    "controls": [
+      {
+        "press": {
+          "type": "panel"
+        }
+      },
+      {
+        "up": {
+          "type": "panel"
+        }
+      },
+      {
+        "hover": {
+          "type": "panel"
+        }
+      }
+    ]
+  }
+}

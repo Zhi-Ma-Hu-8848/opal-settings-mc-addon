@@ -1,0 +1,35 @@
+// __multiversion__
+#ifdef GL_ES
+precision highp float;
+precision highp int;
+#elif __VERSION__ < 130
+#define highp
+#define mediump
+#define lowp
+#endif
+#include "lg_shared.h"
+#undef LG_ORIGIN
+#define LG_ORIGIN vec2(0.0)
+LAYOUT_BINDING(0) uniform highp sampler2D TEXTURE_0;
+LAYOUT_BINDING(2) uniform highp sampler2D TEXTURE_2;
+#include "opal_digits.h"
+void main(){
+    vec2 p=lgLocal(lgExtent());
+    vec3 base=texture2D(TEXTURE_0,uv).rgb;
+    float cnt=EXTRA_VECTOR2.z;
+    float scale=EXTRA_VECTOR1.w;
+    vec2 q=(p-EXTRA_VECTOR1.xy)/scale;
+    if(p.y>=EXTRA_VECTOR2.x && p.y<EXTRA_VECTOR2.y && abs(q.y)<7. && q.x<3. && q.x> -cnt*6.04-3.) {
+        float ink=0.;
+        for(int i=0;i<4;i++) {
+            float j=float(i);
+            if(j>=cnt)break;
+            float x=(j-cnt+.5)*6.04;
+            if(abs(q.x-x)>6.26)continue;
+            float digit=mod(floor(EXTRA_VECTOR2.w/pow(10.,cnt-j-1.)+.0001),10.);
+            ink+=sColumn(q-vec2(x,0.),EXTRA_VECTOR3[i],digit,false);
+        }
+        base=mix(base,vec3(.31,.31,.32),sat(ink));
+    }
+    gl_FragColor=vec4(base,1.);
+}

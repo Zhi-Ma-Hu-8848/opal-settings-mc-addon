@@ -1,0 +1,29 @@
+{
+  "format_version": 1,
+  "header": {
+    "name": "澄明设置 · 液态玻璃",
+    "description": "设置页的白色分组、中文排版与实时控件折射。",
+    "uuid": "8ac4c571-6f47-4ad2-b516-37d60922be94",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      18,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "147166dc-1daa-47f8-8217-3bc71c2b1961",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

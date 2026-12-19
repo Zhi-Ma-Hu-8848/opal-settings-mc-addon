@@ -1,0 +1,59 @@
+// __multiversion__
+#ifdef GL_ES
+precision highp float;
+precision highp int;
+#elif __VERSION__ < 130
+#define highp
+#define mediump
+#define lowp
+#endif
+#include "lg_shared.h"
+#undef LG_ORIGIN
+#define LG_ORIGIN vec2(0.0)
+LAYOUT_BINDING(0) uniform highp sampler2D TEXTURE_0;
+#include "opal_domain.h"
+// At rest uFrost=1. The lens material is exactly the opaque neutral endpoint
+// of controlLens. No pyramid allocation is required for sleeping lenses.
+vec3 lgPyramid(vec2 st,float lod) {return texture2D(TEXTURE_0,st).rgb;}
+#include "lg_engine.h"
+#include "lg_studio_control.h"
+#include "opal_lens.h"
+bool locked;
+bool slot(vec2 p,float code) {
+    if(abs(code)<.5) return false;
+    vec2 row=sUnpack(abs(code));
+    bool toggle=code<0.;
+    vec2 cards=EXTRA_VECTOR1.xy;
+    float y=row.y*.125;
+    float size=toggle?-.866:min(329.,cards.y-cards.x-79.)/243.;
+    if(abs(p.y-y)>abs(size)*(toggle?12.5:13.0)) return false;
+    float x=toggle?cards.y-39.:(cards.x+cards.y)*.5;
+    if(abs(p.x-x)>abs(size)*(toggle?26.:124.)) return false;
+    place(p,vec2(x,y),size);
+    SA=0.;
+    SPOS=vec2(0.);
+    SD=vec4(mod(row.x,2048.)/2047.,0.,0.,0.);
+    locked=row.x>=2048.;
+    return true;
+}
+void main(){
+    uSize=lgExtent();
+    vec2 p=lgLocal(uSize);
+    vec3 base=texture2D(TEXTURE_0,uv).rgb;
+    if(inPort(p.y)) {
+        bool found=slot(p,EXTRA_VECTOR2.x);
+        if(!found) found=slot(p,EXTRA_VECTOR2.y);
+        if(!found) found=slot(p,EXTRA_VECTOR2.z);
+        if(!found) found=slot(p,EXTRA_VECTOR2.w);
+        if(!found) found=slot(p,EXTRA_VECTOR3.x);
+        if(!found) found=slot(p,EXTRA_VECTOR3.y);
+        if(!found) found=slot(p,EXTRA_VECTOR3.z);
+        if(!found) found=slot(p,EXTRA_VECTOR3.w);
+        if(found) {
+            vec3 rail=opalRail(base,sampleAt);
+            vec3 lens=controlLens(rail);
+            base=mix(base,lens,locked?.39:1.);
+        }
+    }
+    gl_FragColor=vec4(base,1.);
+}
